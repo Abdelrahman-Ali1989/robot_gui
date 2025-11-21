@@ -137,24 +137,29 @@ void RobotGUI::incrementAngularVelocity() {
   /* if JUMP_UP_DN_VEL is configured, that means we have to zero
      out the velocity first if it was initially in the oposite direction */
   if (JUMP_UP_DN_VEL) {
-    if (angular_vel[0] < 0) {
-      angular_vel[0] = 0.0;
+    if (angular_vel[2] < 0) {
+      angular_vel[2] = 0.0;
     }
   }
   // increment velocity around z direction
-  angular_vel[0] += ANGULAR_VEL_STEP;
+  angular_vel[2] += ANGULAR_VEL_STEP;
 }
 
 void RobotGUI::decrementAngularVelocity() {
   /* if JUMP_UP_DN_VEL is configured, that means we have to zero
      out the velocity first if it was initially in the oposite direction */
   if (JUMP_UP_DN_VEL) {
-    if (angular_vel[0] > 0) {
-      angular_vel[0] = 0.0;
+    if (angular_vel[2] > 0) {
+      angular_vel[2] = 0.0;
     }
   }
   // increment velocity around z direction
-  angular_vel[0] -= ANGULAR_VEL_STEP;
+  angular_vel[2] -= ANGULAR_VEL_STEP;
+}
+
+void RobotGUI::stopRobot() {
+  linear_vel[0] = 0.0;
+  angular_vel[2] = 0.0;
 }
 
 // definition of getters
@@ -187,7 +192,7 @@ void RobotGUI::run() {
 
   /* -------------- Add the Robot Info display window --------------- */
   // create the display window
-  cvui::window(frame, 10, 10, 300, 240, "Info");
+  cvui::window(frame, 10, 10, 300, 230, "Info");
 
   // get info
   std::vector<std::string> info = getRobotInfo();
@@ -203,6 +208,32 @@ void RobotGUI::run() {
   cvui::text(frame, 20, 180, info[7]);
   // cvui::text(frame, 20, 200, info[8]);
   // cvui::text(frame, 20, 220, info[9]);
+
+  /* -------------- Add the Teleop buttons --------------- */
+  // Forward button
+  if (cvui::button(frame, 115, 250, 90, 50, "Forward")) {
+    this->incrementLinearVelocity();
+  }
+
+  // Left button
+  if (cvui::button(frame, 15, 310, 90, 50, "Left")) {
+    this->incrementAngularVelocity();
+  }
+
+  // Stop button
+  if (cvui::button(frame, 115, 310, 90, 50, "Stop")) {
+    this->stopRobot();
+  }
+
+  // Right button
+  if (cvui::button(frame, 215, 310, 90, 50, "Right")) {
+    this->decrementAngularVelocity();
+  }
+
+  // Backward button
+  if (cvui::button(frame, 115, 370, 90, 50, "Backward")) {
+    this->decrementLinearVelocity();
+  }
 
   // Update cvui internal stuff
   cvui::update();

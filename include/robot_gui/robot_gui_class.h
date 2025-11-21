@@ -22,8 +22,8 @@ class RobotGUI {
 private:
   // configuration parameters
   const std::string WINDOW_NAME = "Robot Control Panel";
-  const float ANGULAR_VEL_STEP = 1;
-  const float LINEAR_VEL_STEP = 1;
+  const float ANGULAR_VEL_STEP = 0.05;
+  const float LINEAR_VEL_STEP = 0.05;
   const bool JUMP_UP_DN_VEL =
       false; /* this parameter causes switching vel direction to happen
               immediately by zeroing velocity value before applying inc/dec
@@ -59,6 +59,7 @@ public:
   void decrementLinearVelocity();
   void incrementAngularVelocity();
   void decrementAngularVelocity();
+  void stopRobot();
   float getOdomX();
   float getOdomY();
   float getOdomZ();
