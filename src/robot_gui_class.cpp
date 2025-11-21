@@ -235,6 +235,20 @@ void RobotGUI::run() {
     this->decrementLinearVelocity();
   }
 
+  /* -------------- Add current velocities window --------------- */
+  // create the linear velocity display window
+  cvui::window(frame, 10, 440, 145, 50, "Linear Velocity");
+
+  // display info text in the window
+  cvui::text(frame, 20, 470, std::to_string(getLinearVelocity()[0]) + " m/sec");
+
+  // create the angular velocity display window
+  cvui::window(frame, 165, 440, 145, 50, "Angular Velocity");
+
+  // display info text in the window
+  cvui::text(frame, 175, 470,
+             std::to_string(getAngularVelocity()[2]) + " rad/sec");
+
   // Update cvui internal stuff
   cvui::update();
 
