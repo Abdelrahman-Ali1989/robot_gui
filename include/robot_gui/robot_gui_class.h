@@ -67,4 +67,5 @@ public:
   std::vector<float> getAngularVelocity();
   std::vector<float> getLinearVelocity();
   std::vector<std::string> getRobotInfo();
+  std::string toString(float value, int precision);
 };

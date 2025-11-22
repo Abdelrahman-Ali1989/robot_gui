@@ -184,6 +184,14 @@ void RobotGUI::init_gui() {
   cvui::init(WINDOW_NAME);
 }
 
+// A function that converts a float to a rounded single digit precision string
+std::string RobotGUI::toString(float value, int precision) {
+  std::stringstream value_string;
+  value_string << std::fixed << std::setprecision(precision) << value;
+  std::string ret_string = value_string.str();
+  return ret_string;
+}
+
 // Main GUI execution function
 void RobotGUI::run() {
 
@@ -240,14 +248,27 @@ void RobotGUI::run() {
   cvui::window(frame, 10, 440, 145, 50, "Linear Velocity");
 
   // display info text in the window
-  cvui::text(frame, 20, 470, std::to_string(getLinearVelocity()[0]) + " m/sec");
+  cvui::text(frame, 20, 470, toString(getLinearVelocity()[0], 3) + " m/sec");
 
   // create the angular velocity display window
   cvui::window(frame, 165, 440, 145, 50, "Angular Velocity");
 
   // display info text in the window
   cvui::text(frame, 175, 470,
-             std::to_string(getAngularVelocity()[2]) + " rad/sec");
+             toString(getAngularVelocity()[2], 3) + " rad/sec");
+
+  /* -------------- Add odometry based robot position --------------- */
+  cvui::text(frame, 10, 510, "Estimated Robot position based off odometry");
+
+  // add coordinates windows
+  cvui::window(frame, 15, 530, 90, 100, "X");
+  cvui::window(frame, 115, 530, 90, 100, "Y");
+  cvui::window(frame, 215, 530, 90, 100, "Z");
+
+  // scale text to a bigger size and print coordinates
+  cvui::text(frame, 25, 580, toString(getOdomX(), 1), 0.7);
+  cvui::text(frame, 125, 580, toString(getOdomY(), 1), 0.7);
+  cvui::text(frame, 225, 580, toString(getOdomZ(), 1), 0.7);
 
   // Update cvui internal stuff
   cvui::update();
