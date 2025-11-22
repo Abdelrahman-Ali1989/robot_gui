@@ -35,6 +35,9 @@ RobotGUI::RobotGUI(ros::NodeHandle *node_handle) {
   get_dist_client = nh->serviceClient<std_srvs::Trigger>("/get_distance");
   rst_dist_client = nh->serviceClient<std_srvs::Empty>("/reset_distance");
 
+  // call reset distance to make sure the other get distance service in sync
+  callResetDistanceService();
+
   // initializing GUI
   init_gui();
 }
@@ -269,6 +272,26 @@ void RobotGUI::run() {
   cvui::text(frame, 25, 580, toString(getOdomX(), 1), 0.7);
   cvui::text(frame, 125, 580, toString(getOdomY(), 1), 0.7);
   cvui::text(frame, 225, 580, toString(getOdomZ(), 1), 0.7);
+
+  /* -------------- Add Distance travelled pane objects --------------- */
+  // add pane title text
+  cvui::text(frame, 15, 650, "Distance Travelled");
+
+  // Get distance travelled service button
+  if (cvui::button(frame, 15, 670, 90, 60, "Get")) {
+    this->callGetDistanceService();
+  }
+
+  // Reset distance travelled service button
+  if (cvui::button(frame, 15, 740, 90, 30, "Reset")) {
+    this->callResetDistanceService();
+  }
+
+  // add distance display window
+  cvui::window(frame, 115, 670, 190, 100, "Distance in meters");
+
+  // display travelled distance value inside the window
+  cvui::text(frame, 150, 715, toString(getTravelDistance(), 1), 0.7);
 
   // Update cvui internal stuff
   cvui::update();
